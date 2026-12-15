@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love.cc External</title>
+<meta name="claude:search" content="A dark, minimal sales page for Love.CC with a top bar, a huge title over a night-city banner, a boxed access and price panel with a buy button, feature cards, YouTube video samples, Discord and YouTube link tiles, and a Good to know FAQ. All text, colors, links and videos are set in one settings block at the top of the file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     1) COLORS & FONTS  -  change the values after the colons
+     ============================================================ -->
+<style>
+:root{
+  --bg:#0b090e;        /* page background */
+  --panel:#120f16;     /* boxes and cards */
+  --ink:#f4f1f6;       /* main text color */
+  --mute:#8d8796;      /* softer grey text */
+  --line:#241c27;      /* thin borders */
+  --accent:#ee5a9f;    /* pink accent (dot, links, glow) */
+  --btn:#7b1f4e;       /* filled button color */
+  --btn-line:#b53a7c;  /* filled button border */
+  --font-heading:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Space Grotesk",system-ui,sans-serif;
+  --font-code:"JetBrains Mono",ui-monospace,monospace;
+}
+</style>
+
+<!-- ============================================================
+     2) TEXT, LINKS, PRICE & VIDEOS  -  edit the words in quotes
+     ============================================================ -->
+<script>
+const SETTINGS = {
+  pageTitle: "Love.cc External",
+
+  // Top bar
+  brand: "LOVE.CC",
+  logoLetter: "L",
+  navHome: "Home",
+  navSamples: "Samples",
+  navBuy: "Buy",
+  statusText: "Purchases open",
+
+  // Where every Buy button goes
+  buyLink: "https://payhip.com/b/C5HBc",
+  buyButtonText: "Buy now",
+  samplesButtonText: "Watch samples",
+
+  // IMAGES: paste an image link between the quotes. Leave "" to use the built-in artwork.
+    bannerImage: "https://wallpaperbat.com/img/118537252-stylized-clouds-wallpaper-in-purple.jpg",   // wide picture behind the big title (about 1600x500 works well)
+  logoImage: "",     // small square logo (replaces the letter in the top bar and footer)
+  sideImage: "",     // picture next to the FAQ (replaces the big pink letter)
+
+  // Hero (the big banner)
+  breadcrumb: "LOVE.CC / EXTERNAL",
+  heroTitle: "LOVE.CC",
+  headline: "Dominate the game today, Buy now",
+  intro: "Love.CC Is a roblox external, it is fully undetected and always will be with features like aimbot, silent aim and even flight!",
+
+  // Access box (the code-style box under the banner)
+  accessTitle: "Get access",
+  fileName: "loveCC",
+  fileTag: "EXE",
+  price: "$29",
+  priceNote: "One-time payment. Instant download. Free updates.",
+  accessFootnote: "Secure checkout. Download link arrives straight away.",
+
+  // Feature cards. Add or remove lines freely.
+  featuresTitle: "Features",
+  features: [
+    { title: "Aimbot",     text: "Lock on to targets smoothly." },
+    { title: "Silent aim", text: "Hit your shots without moving your camera." },
+    { title: "Flight",     text: "Fly around the map." }
+  ],
+
+  // YouTube samples: paste any normal YouTube link. Add or remove lines freely.
+  samplesTitle: "See it in action",
+  videos: [
+      {
+          title: "Sample 1: Placeholder", url: "https://youtu.be/IeIlE-WKOL4?si=v1-Afn2v3_PAR_Uh" },
+          {
+              title: "Sample 2: Placeholder", url: "https://www.youtube.com/watch?v=IeIlE-WKOL4" },
+              { title: "Sample 3: Placeholder", url: "https://www.youtube.com/watch?v=IeIlE-WKOL4" }
+  ],
+
+  // What's included. Add or remove lines freely.
+  includedTitle: "What's included",
+  included: [
+    { title: "Love.cc",      text: "The main .exe external cheet file." },
+    { title: "Free updates", text: "Free updates in the discord whenever we go down." },
+    { title: "Support",      text: "Buyer exclusive channels for support." }
+  ],
+
+  // The two link tiles. Put your real links in.
+  discordLink: "",
+  discordText: "Updates, support and the Love.CC community.",
+  youtubeLink: "",
+  youtubeText: "Watch Love.CC in action.",
+
+  // FAQ (right side of "Good to know"). Add or remove lines freely.
+  faqTitle: "Good to know",
+  faq: [
+    { q: "How do I receive the product?", a: "Product will be delivered to your email shortly after purchase." },
+    { q: "Can I get a refund?",           a: "No refunds." },
+    { q: "What do I need to use it?",     a: "Latest roblox version, boot Love.CC AFTER Roblox!" }
+  ],
+
+  // Footer
+  footerLinks: [
+    { text: "Samples", href: "#samples" },
+    { text: "Buy",     href: "#buy" }
+  ],
+  footer: "© 2026 Love.CC All rights reserved.",
+  disclaimer: "Not affiliated with Roblox or game creators."
+};
+</script>
+
+<!-- ============================================================
+     3) LAYOUT STYLES  -  you can leave everything below alone
+     ============================================================ -->
+<style>
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:70px;scroll-behavior:smooth}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .95rem/1.6 var(--font-body)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-heading);margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:58px;max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem}
+.logo i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;background:var(--btn);border:1px solid var(--btn-line);color:#fff;font-size:.85rem}
+.menu{display:flex;gap:30px;font-size:.85rem;color:var(--mute)}
+.menu a{padding:19px 0;border-bottom:2px solid transparent}
+.menu a:first-child{color:var(--ink);border-color:var(--accent)}
+.menu a:hover{color:var(--ink)}
+.state{justify-self:end;font-size:.72rem;color:var(--mute);display:flex;align-items:center;gap:7px}
+.state::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--btn-line);min-height:380px;display:flex;align-items:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,transparent 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:56px;padding-bottom:56px}
+.crumb{font-size:.68rem;letter-spacing:.06em;color:var(--mute);display:flex;gap:8px;align-items:center;margin-bottom:14px}
+.crumb::before{content:"";width:2px;height:10px;background:var(--accent)}
+.hero h1{font-size:clamp(3.6rem,13vw,8rem);font-weight:700;letter-spacing:-.04em;line-height:.9}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h2{font-size:1.15rem;font-weight:500;margin:22px 0 6px}
+.hero p{max-width:34em;color:var(--mute);margin:0 0 26px}
+.cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--btn);border:1px solid var(--btn-line);color:#fff;padding:11px 22px;font-size:.82rem;font-weight:700}
+.btn:hover{filter:brightness(1.2)}
+.link{font-size:.8rem;color:var(--ink)}
+.tag{position:absolute;right:28px;bottom:16px;z-index:2;border:1px solid var(--line);background:var(--bg);padding:3px 9px;font-size:.62rem;color:var(--mute);letter-spacing:.08em}
+
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.logoimg{width:100%;height:100%;object-fit:contain;display:block}
+.sideimg{max-width:220px;width:100%;height:auto;display:block}
+
+/* sections */
+section{padding:42px 0}
+.hd{display:flex;align-items:center;gap:12px;font-size:1.15rem;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line);position:relative;margin-bottom:22px}
+.hd::after{content:"";position:absolute;left:0;bottom:-1px;width:min(150px,30%);height:1px;background:var(--accent)}
+.hd code{font-family:var(--font-code);color:var(--accent);font-size:.9rem}
+
+.code{background:var(--panel);border:1px solid var(--btn-line);border-color:color-mix(in srgb,var(--btn-line) 55%,var(--line))}
+.code .bar{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--line);font-family:var(--font-code);font-size:.68rem;color:var(--mute)}
+.code .body{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 16px}
+.price{font-family:var(--font-code);font-size:2.2rem;font-weight:500;color:var(--accent)}
+.price small{display:block;font-size:.78rem;color:var(--mute);margin-top:4px}
+.note{font-size:.72rem;color:var(--mute);margin-top:12px}
+
+.cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));border:1px solid var(--line)}
+.cell{padding:22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.cell b{display:block;font-size:1.1rem;margin-bottom:4px}
+.cell span{color:var(--mute);font-size:.85rem}
+.cell.feat b::before{content:"";display:inline-block;width:7px;height:7px;background:var(--accent);margin-right:10px}
+.vids{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.vid{border:1px solid var(--line);background:var(--panel)}
+.frame{aspect-ratio:16/9;background:#000;display:grid;place-items:center;color:var(--mute);font-size:.8rem;text-align:center;padding:12px}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.vid h3{font-size:.9rem;font-weight:500;padding:12px 14px}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tile{display:flex;justify-content:space-between;align-items:center;padding:28px 28px;gap:16px}
+.tile+.tile{border-left:1px solid var(--line)}
+.tile:hover{background:var(--panel)}
+.tile small{display:block;font-size:.58rem;letter-spacing:.1em;color:var(--mute);margin-bottom:2px}
+.tile b{font-size:1.3rem;display:block}
+.tile span{font-size:.75rem;color:var(--mute)}
+.tile .ic{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--btn-line);background:var(--panel);color:var(--accent);margin-right:6px;flex:none}
+.tile .l{display:flex;align-items:center;gap:14px}
+
+.know{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:start}
+.know h2{font-size:1.15rem;margin-bottom:34px}
+.big{position:relative;width:170px;height:190px;margin-left:30px}
+.big b{position:absolute;inset:0;display:grid;place-items:center;font-size:11rem;font-weight:700;line-height:1;color:var(--accent);text-shadow:7px 7px 0 var(--btn),10px 10px 0 color-mix(in srgb,var(--btn) 50%,transparent);transform:skewY(-8deg)}
+.big small{position:absolute;left:0;bottom:-26px;font-size:.58rem;color:var(--mute);letter-spacing:.08em}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;padding:16px 4px;font-size:.88rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg);margin:4px 6px 0 0;transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg);margin-top:8px}
+details p{margin:0 4px 16px;color:var(--mute);font-size:.85rem}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:20px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start;max-width:none}
+.flinks{display:flex;gap:26px;font-size:.72rem;color:var(--accent)}
+.fine{font-size:.68rem;color:var(--mute);margin-top:12px}
+.dis{font-size:.68rem;color:var(--mute);align-self:flex-end}
+
+@media(max-width:760px){
+  .top .wrap{grid-template-columns:1fr auto}.menu{display:none}
+  .tiles,.know{grid-template-columns:1fr}.tile+.tile{border-left:0;border-top:1px solid var(--line)}
+  .hero::after{background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 100%),repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px)}
+  .big{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::after{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top"><i id="logoL"></i><span id="brand"></span></a>
+  <nav class="menu"><a href="#top" id="navHome"></a><a href="#samples" id="navSamples"></a><a href="#buy" id="navBuy"></a></nav>
+  <div class="state" id="statusText"></div>
+</div></header>
+
+<div id="top" class="hero">
+  <svg viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a10"/><stop offset=".7" stop-color="#2a1d26"/><stop offset="1" stop-color="#171016"/></linearGradient>
+      <pattern id="win" width="9" height="12" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="#f6b27a" opacity=".55"/></pattern>
+      <pattern id="win2" width="11" height="14" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="3" height="5" fill="#ee5a9f" opacity=".5"/></pattern>
+    </defs>
+    <rect width="1200" height="380" fill="url(#sky)"/>
+    <path d="M0 150 Q150 110 300 140 T620 120 T900 130 T1200 100 V380H0Z" fill="#2c2029" opacity=".55"/>
+    <path d="M520 250 L760 150 Q900 120 1200 90 V380H520Z" fill="#150f14"/>
+    <g fill="#0f0b10">
+      <rect x="560" y="230" width="50" height="150"/><rect x="620" y="200" width="60" height="180"/>
+      <rect x="690" y="240" width="45" height="140"/><rect x="745" y="215" width="70" height="165"/>
+      <rect x="825" y="250" width="55" height="130"/><rect x="890" y="225" width="48" height="155"/>
+    </g>
+    <g>
+      <rect x="560" y="230" width="50" height="150" fill="url(#win)"/><rect x="620" y="200" width="60" height="180" fill="url(#win2)"/>
+      <rect x="745" y="215" width="70" height="165" fill="url(#win)"/><rect x="890" y="225" width="48" height="155" fill="url(#win2)"/>
+    </g>
+    <g fill="#0f0b10"><path d="M980 125 L1060 70 L1140 125Z"/><rect x="990" y="125" width="140" height="10"/><path d="M1000 70 L1060 20 L1120 70Z" opacity=".9"/></g>
+    <path d="M760 380 L1200 215 V380Z" fill="#241520"/>
+    <g stroke="#ee5a9f" stroke-width="1.2" opacity=".55" fill="none">
+      <path d="M800 380 L1200 235"/><path d="M850 380 L1200 255"/><path d="M900 380 L1200 275"/><path d="M950 380 L1200 295"/>
+    </g>
+    <g stroke="#0a070c" stroke-width="2" fill="none" opacity=".95">
+      <path d="M0 40 Q300 90 600 55 T1200 70"/><path d="M0 60 Q320 120 640 80 T1200 95"/><path d="M0 85 Q300 140 620 105 T1200 125"/>
+      <path d="M720 0 V380" stroke-width="3"/><path d="M690 40 H760"/><path d="M695 62 H755"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="crumb" id="breadcrumb"></div>
+    <h1 id="heroTitle"></h1>
+    <h2 id="headline"></h2>
+    <p id="intro"></p>
+    <div class="cta"><a class="btn" id="heroBuy"></a><a class="link" id="samplesBtn" href="#samples"></a></div>
+  </div>
+  <div class="tag" id="tagCorner"></div>
+</div>
+
+<section id="buy"><div class="wrap">
+  <div class="hd"><code>&gt;_</code><span id="accessTitle"></span></div>
+  <div class="code">
+    <div class="bar"><span id="fileName"></span><span id="fileTag"></span></div>
+    <div class="body"><div class="price"><span id="price"></span><small id="priceNote"></small></div><a class="btn" id="buyBtn"></a></div>
+  </div>
+  <div class="note" id="accessFootnote"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="hd"><code>&gt;_</code><span id="featuresTitle"></span></div><div class="cells" id="features"></div></div></section>
+<section id="samples" style="padding-top:0"><div class="wrap"><div class="hd"><code>&gt;_</code><span id="samplesTitle"></span></div><div class="vids" id="videos"></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="hd"><code>&gt;_</code><span id="includedTitle"></span></div><div class="cells" id="included"></div></div></section>
+
+<div class="tiles" id="tiles"></div>
+
+<section><div class="wrap know">
+  <div><h2 id="faqTitle"></h2><div class="big" aria-hidden="true"><b id="bigL"></b><small id="bigTag"></small></div></div>
+  <div id="faq"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top"><i id="logoL2"></i><span id="brand2"></span></a><div class="fine" id="footer"></div></div>
+  <div class="flinks" id="flinks"></div>
+  <div class="dis" id="disclaimer"></div>
+</div></footer>
+
+<script>
+// Builds the page from SETTINGS above. No need to edit this part.
+(function(){
+  var S=SETTINGS, $=function(i){return document.getElementById(i)};
+  function t(id,v){$(id).textContent=v}
+  function el(tag,attrs,text){var e=document.createElement(tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+  function ytId(u){var m=(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''}
+
+  document.title=S.pageTitle;
+  t('brand',S.brand);t('brand2',S.brand);t('logoL',S.logoLetter);t('logoL2',S.logoLetter);t('bigL',S.logoLetter);
+  t('navHome',S.navHome);t('navSamples',S.navSamples);t('navBuy',S.navBuy);t('statusText',S.statusText);
+  t('breadcrumb',S.breadcrumb);t('headline',S.headline);t('intro',S.intro);t('tagCorner',S.brand.replace('.',' / '));t('bigTag',S.brand);
+  var h=$('heroTitle'),dot=el('em',{},'.');h.textContent=S.heroTitle.replace(/\.+$/,'');h.appendChild(dot);
+  t('accessTitle',S.accessTitle);t('fileName',S.fileName);t('fileTag',S.fileTag);t('price',S.price);t('priceNote',S.priceNote);t('accessFootnote',S.accessFootnote);
+  t('featuresTitle',S.featuresTitle);t('samplesTitle',S.samplesTitle);t('includedTitle',S.includedTitle);t('faqTitle',S.faqTitle);
+  t('footer',S.footer);t('disclaimer',S.disclaimer);
+
+  // Optional images from SETTINGS (banner, logo, side picture)
+  function img(src,cls){return el('img',{src:src,alt:'',class:cls})}
+  if(S.bannerImage){
+    var hero=document.querySelector('.hero'),svg=hero.querySelector('svg'),bi=img(S.bannerImage,'bgimg');
+    svg.style.display='none';bi.onerror=function(){bi.remove();svg.style.display=''};hero.insertBefore(bi,hero.firstChild);
+  }
+  if(S.logoImage){['logoL','logoL2'].forEach(function(id){var b=$(id);b.textContent='';b.style.background='none';b.style.border='0';b.appendChild(img(S.logoImage,'logoimg'))})}
+  if(S.sideImage){var big=document.querySelector('.big');big.textContent='';big.style.height='auto';big.style.width='auto';big.appendChild(img(S.sideImage,'sideimg'))}
+
+  t('heroBuy',S.buyButtonText);t('buyBtn',S.buyButtonText);t('samplesBtn',S.samplesButtonText+' \u2197');
+  ['heroBuy','buyBtn'].forEach(function(id){var a=$(id);a.href=S.buyLink;a.target='_blank';a.rel='noopener'});
+
+  function cells(list,target,extra){
+    list.forEach(function(x){
+      var c=el('div',{class:'cell'+(extra?' '+extra:'')});
+      c.appendChild(el('b',{},x.title));c.appendChild(el('span',{},x.text));$(target).appendChild(c);
+    });
+  }
+  cells(S.features,'features','feat');cells(S.included,'included');
+
+  S.videos.forEach(function(v){
+    var card=el('div',{class:'vid'}),frame=el('div',{class:'frame'}),id=ytId(v.url);
+    if(id){frame.style.padding='0';frame.appendChild(el('iframe',{src:'https://www.youtube.com/embed/'+id,title:v.title,allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',referrerpolicy:'strict-origin-when-cross-origin',allowfullscreen:'',loading:'lazy'}))}
+    else{frame.textContent='Add a YouTube link in SETTINGS.videos'}
+    card.appendChild(frame);card.appendChild(el('h3',{},v.title));if(id){var wl=el('a',{href:'https://www.youtube.com/watch?v='+id,target:'_blank',rel:'noopener',style:'display:block;padding:0 14px 12px;font-size:.75rem;color:var(--accent)'},'Watch on YouTube \u2197');card.appendChild(wl)}$('videos').appendChild(card);
+  });
+
+  [['COMMUNITY','Discord',S.discordText,S.discordLink,'\u25A4'],['SHOWCASES','YouTube',S.youtubeText,S.youtubeLink,'\u25B6']].forEach(function(x){
+    var a=el('a',{class:'tile',href:x[3]||'#',target:'_blank',rel:'noopener'}),l=el('div',{class:'l'}),box=el('div');
+    l.appendChild(el('span',{class:'ic'},x[4]));
+    box.appendChild(el('small',{},x[0]));box.appendChild(el('b',{},x[1]));box.appendChild(el('span',{},x[2]));
+    l.appendChild(box);a.appendChild(l);a.appendChild(el('span',{},'\u2197'));$('tiles').appendChild(a);
+  });
+
+  S.faq.forEach(function(x){
+    var d=el('details');d.appendChild(el('summary',{},x.q));d.appendChild(el('p',{},x.a));$('faq').appendChild(d);
+  });
+  S.footerLinks.forEach(function(x){$('flinks').appendChild(el('a',{href:x.href},x.text))});
+})();
+</script>
+</body>
+</html>
